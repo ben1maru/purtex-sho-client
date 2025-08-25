@@ -1,0 +1,156 @@
+.cart-page-container {
+    padding-top: 100px;
+    padding-bottom: 60px;
+    min-height: 80vh;
+}
+
+/* Стилі для порожнього кошика */
+.cart-empty {
+    text-align: center;
+    padding: 80px 20px;
+}
+.cart-empty h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+.cart-empty .cta-button {
+    margin-top: 20px;
+}
+
+/* Стилі для повного кошика */
+.cart-container .page-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.cart-items-list {
+    margin-bottom: 40px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 100px 3fr 1.5fr 1.5fr 50px;
+    gap: 20px;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #e9ecef;
+}
+
+.cart-item-image {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.cart-item-details h3 {
+    font-size: 1.1rem;
+    margin: 0;
+}
+.cart-item-details p {
+    font-size: 1rem;
+    color: #6c757d;
+    margin: 5px 0 0;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.quantity-controls button {
+    background: #f1f1f1;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.quantity-controls span {
+    padding: 0 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.cart-item-subtotal {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: right;
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-align: right;
+}
+
+.cart-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    border-top: 3px solid #005dab;
+}
+
+.clear-cart-btn {
+    background: #f1f1f1;
+    border: 1px solid #ddd;
+    color: #333;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.total-price {
+    text-align: right;
+}
+.total-price span {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+.total-price strong {
+    display: block;
+    font-size: 1.8rem;
+    color: #005dab;
+}
+
+.checkout-btn {
+    background-color: #005dab;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .cart-item {
+        grid-template-columns: 80px 1fr;
+        grid-template-rows: auto auto auto;
+        padding: 15px;
+    }
+    .cart-item-image { grid-row: 1 / 4; }
+    .cart-item-details { grid-column: 2 / 3; }
+    .quantity-controls { grid-column: 2 / 3; justify-content: flex-start; margin: 10px 0; }
+    .cart-item-subtotal { grid-column: 2 / 3; text-align: left; }
+    .remove-item-btn { position: absolute; top: 15px; right: 15px; }
+    .cart-item { position: relative; }
+    
+    .cart-summary {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

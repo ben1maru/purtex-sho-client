@@ -1,0 +1,281 @@
+/* --- Секція 1: Герой (Hero) --- */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.cta-button {
+    background-color: #005dab;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    background-color: #004a8c;
+    transform: translateY(-5px);
+}
+
+/* --- Секція 2: ОНОВЛЕНІ Переваги --- */
+.new-benefits-section {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+.new-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.new-benefit-card {
+    text-align: center;
+    padding: 20px;
+}
+
+.new-benefit-icon {
+    font-size: 3rem;
+    color: #005dab;
+    margin-bottom: 20px;
+}
+
+.new-benefit-content h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #343a40;
+}
+
+.new-benefit-content p {
+    font-size: 0.9rem;
+    color: #6c757d;
+    line-height: 1.5;
+}
+
+
+/* --- Секція 3: Категорії товарів --- */
+.categories-section {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #2c3e50;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #f8f9fa;
+    border-radius: 20px;
+    padding: 30px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.category-card-arrow {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #34495e;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.category-card:hover .category-card-arrow {
+    transform: scale(1.1);
+    background-color: #005dab;
+    color: white;
+}
+
+.category-card-image {
+    height: 150px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.category-card-image img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.category-card-content h3 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.category-card-content p {
+    font-size: 1rem;
+    color: #576a7c;
+    line-height: 1.6;
+}
+
+
+/* --- Секція 4: Інтерактивна секція матеріалів --- */
+.materials-section {
+    background-color: #f8f9fa;
+    padding: 100px 0;
+}
+
+.materials-container {
+    display: flex;
+    gap: 5%;
+}
+
+.materials-sticky-visual {
+    width: 45%;
+    position: sticky;
+    top: 150px;
+    height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.materials-sticky-visual h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.materials-sticky-visual img {
+    max-width: 100%;
+    height: auto;
+}
+
+.materials-text-content {
+    width: 50%;
+}
+
+.material-item {
+    min-height: 350px;
+    padding: 40px;
+    margin-bottom: 50px;
+    border-left: 3px solid #005dab;
+}
+
+.material-item h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+/* --- Секція 5: Фінальний CTA --- */
+.final-cta-section {
+    padding: 100px 20px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.final-cta-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.final-cta-section p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #6c757d;
+}
+
+/* --- Адаптивність --- */
+@media (max-width: 992px) {
+    .hero-content h1 { font-size: 3rem; }
+    .hero-content p { font-size: 1.2rem; }
+
+    .new-benefits-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+
+    .section-title,
+    .materials-sticky-visual h2,
+    .final-cta-section h2 {
+        font-size: 2rem;
+    }
+
+    .materials-container {
+        flex-direction: column;
+    }
+    .materials-sticky-visual {
+        position: static;
+        width: 100%;
+        height: auto;
+        margin-bottom: 40px;
+    }
+    .materials-text-content {
+        width: 100%;
+    }
+    .material-item {
+        min-height: auto;
+        padding: 20px;
+    }
+}

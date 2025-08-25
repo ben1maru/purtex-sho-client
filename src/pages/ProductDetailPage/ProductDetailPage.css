@@ -1,0 +1,183 @@
+.pdp-container {
+    padding-top: 100px;
+    padding-bottom: 60px;
+    background-color: #f8f9fa;
+}
+
+.breadcrumbs {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+.breadcrumbs a {
+    color: #005dab;
+    text-decoration: none;
+}
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.pdp-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* Ліва колонка: Галерея */
+.pdp-gallery {
+    display: flex;
+    gap: 20px;
+}
+.thumbnail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.thumbnail-item {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+}
+.thumbnail-item.active {
+    border-color: #005dab;
+}
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.main-image-wrapper {
+    flex-grow: 1;
+    position: relative;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.main-image {
+    max-width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+.shipping-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: #005dab;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Права колонка: Інформація */
+.pdp-info h1 {
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+.pdp-subtitle {
+    font-size: 1.1rem;
+    color: #6c757d;
+    margin-bottom: 25px;
+}
+.pdp-actions-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+.product-code {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+.pdp-price {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #005dab;
+    margin: 10px 0 0;
+}
+.price-vat {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+.pdp-quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.pdp-quantity-selector .selector-wrapper {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.pdp-quantity-selector button {
+    background: none; border: none; padding: 10px 15px; cursor: pointer;
+}
+.pdp-quantity-selector span {
+    padding: 10px; font-weight: bold;
+}
+.pdp-add-to-cart-btn {
+    width: 100%;
+    background-color: #005dab;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+.delivery-info {
+    text-align: center;
+    margin-top: 20px;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.pdp-options-selectors {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.option-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.select-dropdown {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    background: #f1f3f5;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+/* Адаптивність */
+@media (max-width: 992px) {
+    .pdp-layout {
+        grid-template-columns: 1fr;
+    }
+    .pdp-gallery {
+        flex-direction: column-reverse; /* Мініатюри будуть знизу */
+    }
+    .thumbnail-list {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+@media (max-width: 768px) {
+    .pdp-options-selectors {
+        grid-template-columns: 1fr;
+    }
+}
