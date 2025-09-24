@@ -1,6 +1,5 @@
 .products-page-container {
-    /* Цей відступ компенсує висоту фіксованого хедера */
-    padding-top: 85px; 
+    padding-top: 85px;
 }
 
 .page-header {
@@ -23,7 +22,7 @@
 
 .products-page-layout {
     display: grid;
-    grid-template-columns: 280px 1fr; /* Зліва колонка для фільтрів, справа - для товарів */
+    grid-template-columns: 280px 1fr;
     gap: 40px;
     padding-bottom: 60px;
 }
@@ -61,6 +60,15 @@
     gap: 30px;
 }
 
+.status-message {
+    padding: 50px;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #6c757d;
+}
+.status-message.error {
+    color: #e74c3c;
+}
 
 .no-products-message {
     padding: 50px;
@@ -71,9 +79,41 @@
     border-radius: 12px;
 }
 
-/* Адаптивність */
+/* --- Стилі для мобільної фільтрації --- */
+
+.mobile-filter-toggle {
+    display: none;
+}
+
 @media (max-width: 992px) {
     .products-page-layout {
-        grid-template-columns: 1fr; /* На планшетах і мобільних фільтри стають зверху */
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-filter-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-bottom: 20px;
+        gap: 8px;
+    }
+
+    .filters-wrapper {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+    }
+
+    .filters-wrapper.visible {
+        max-height: 1500px;
+        margin-bottom: 20px;
     }
 }

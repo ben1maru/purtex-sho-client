@@ -90,22 +90,28 @@ const HomePage = () => {
 
     return (
         <div className="home-page">
-            {/* --- Секція 1: Герой (Hero) --- */}
-            <section className="hero-section" style={{ backgroundImage: `url(${heroBgUrl})` }}>
-                <div className="hero-overlay"></div>
-                <motion.div 
-                    className="hero-content container"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1.2, ease: "easeInOut" }}
-                >
-                    <h1>Kvalitní spánek začíná u nás</h1>
-                    <p>Český výrobce matrací, postelí a roštů s tradicí od roku 1995.</p>
-                    <Link to="/products" className="cta-button">
-                        Prohlédnout matrace
-                    </Link>
-                </motion.div>
-            </section>
+           <section className="hero-section">
+    {/* Цей div буде нашим фоном */}
+    <div 
+        className="hero-background" 
+        style={{ backgroundImage: `url(${heroBgUrl})` }}
+    ></div>
+
+    {/* Оверлей (затемнення) та контент */}
+    <div className="hero-overlay"></div>
+    <motion.div 
+        className="hero-content container"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.2, ease: "easeInOut" }}
+    >
+        <h1>Kvalitní spánek začíná u nás</h1>
+        <p>Český výrobce matrací, postelí a roštů s tradicí od roku 1995.</p>
+        <Link to="/products" className="cta-button">
+            Prohlédnout matrace
+        </Link>
+    </motion.div>
+</section>
 
             {/* --- Секція 2: ОНОВЛЕНІ Переваги --- */}
             <section className="new-benefits-section">

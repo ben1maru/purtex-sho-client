@@ -1,4 +1,5 @@
-/* --- Секція 1: Герой (Hero) --- */
+/* --- Нові, простіші стилі для Hero Section --- */
+
 .hero-section {
     height: 100vh;
     display: flex;
@@ -7,11 +8,54 @@
     text-align: center;
     color: white;
     position: relative;
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    overflow: hidden; /* Важливо */
 }
 
+/* Новий блок для фону */
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    
+    /* ОСЬ ТУТ ВСЯ МАГІЯ */
+    filter: blur(5px);
+    
+    /* Трохи збільшуємо фон, щоб розмиті краї не було видно */
+    transform: scale(1.1); 
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1; /* Над фоном */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Над оверлеєм */
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+/* ... (решта стилів для HomePage.css залишаються без змін) ... */
 .hero-overlay {
     position: absolute;
     top: 0;

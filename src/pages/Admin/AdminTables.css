@@ -1,0 +1,63 @@
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.admin-table th, .admin-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+.admin-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+.admin-table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+.admin-table select, .admin-table .actions-cell button {
+    padding: 5px 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+.actions-cell {
+    display: flex;
+    gap: 10px;
+}
+.actions-cell .edit-btn { color: #005dab; }
+.actions-cell .delete-btn { color: #e74c3c; }
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.admin-header h2 {
+    margin: 0;
+}
+
+.add-new-btn {
+    background-color: #27ae60;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.add-new-btn:hover {
+    background-color: #229954;
+}
+.item-options-admin {
+    font-size: 0.85rem;
+    color: #6c757d;
+    padding-left: 15px;
+    margin-top: 5px;
+}
+.item-options-admin span {
+    display: block;
+}

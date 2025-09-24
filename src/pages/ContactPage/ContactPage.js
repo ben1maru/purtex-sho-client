@@ -1,21 +1,49 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa';
+// 1. Імпортуємо нашу API функцію
+import { submitContactForm } from '../../api/contactApi'; 
 import './ContactPage.css';
 
 const ContactPage = () => {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+    
+    // ---- Нові стани для обробки відправки ----
+    const [status, setStatus] = useState({
+        loading: false,
+        error: null,
+        success: false,
+    });
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log('Form data submitted:', formData);
-        alert('Děkujeme! Vaše zpráva byla odeslána.');
-        setFormData({ name: '', email: '', message: '' });
+
+        // Перевіряємо, чи всі поля заповнені
+        if (!formData.name || !formData.email || !formData.message) {
+            setStatus({ loading: false, success: false, error: 'Všechna pole jsou povinná.' }); // Всі поля є обов'язковими.
+            return;
+        }
+
+        setStatus({ loading: true, error: null, success: false });
+
+        try {
+            // 2. Викликаємо функцію з api/contactApi.js
+            await submitContactForm(formData);
+
+            // Якщо запит успішний
+            setStatus({ loading: false, success: true, error: null });
+            setFormData({ name: '', email: '', message: '' }); // Очищуємо форму
+            
+        } catch (err) {
+            // Якщо сервер повернув помилку
+            setStatus({ loading: false, success: false, error: 'Zprávu se nepodařilo odeslat. Zkuste to prosím později.' }); // Не вдалося відправити повідомлення.
+            console.error('Failed to submit contact form:', err);
+        }
     };
 
     return (
@@ -67,7 +95,16 @@ const ContactPage = () => {
                             <label htmlFor="message">Vaše zpráva</label>
                             <textarea id="message" name="message" rows="6" value={formData.message} onChange={handleInputChange} required></textarea>
                         </div>
-                        <button type="submit" className="submit-contact-btn">Odeslat zprávu</button>
+                        
+                        {/* 3. Блок для відображення повідомлень */}
+                        <div className="form-status-messages">
+                            {status.error && <p className="status-message error">{status.error}</p>}
+                            {status.success && <p className="status-message success">Děkujeme! Vaše zpráva byla úspěšně odeslána.</p>}
+                        </div>
+
+                        <button type="submit" className="submit-contact-btn" disabled={status.loading}>
+                            {status.loading ? 'Odesílání...' : 'Odeslat zprávu'}
+                        </button>
                     </form>
                 </div>
             </div>

@@ -1,6 +1,7 @@
 .contact-page-container {
-    padding-top: 120px; /* Більший відступ для заголовка */
-    padding-bottom: 60px;
+    padding-top: 100px;
+    padding-bottom: 80px;
+    background-color: #f8f9fa; /* Світлий фон для всієї сторінки */
 }
 
 .contact-page-container .page-title,
@@ -11,19 +12,23 @@
 .contact-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    gap: 50px; /* Трохи більший відступ */
     margin-top: 50px;
+    align-items: start; /* Вирівнюємо блоки по верху */
 }
 
-.contact-info, .contact-form {
+/* --- Стилі для лівого блоку з інформацією --- */
+.contact-info {
     background: #fff;
     padding: 30px;
     border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
 }
 
-.contact-info h3, .contact-form h3 {
+.contact-info h3 {
     margin-top: 0;
     margin-bottom: 25px;
+    font-size: 1.5rem;
 }
 
 .contact-info ul {
@@ -35,12 +40,14 @@
     display: flex;
     align-items: center;
     margin-bottom: 20px;
-    font-size: 1.1rem;
+    font-size: 1.05rem; /* Трохи менший шрифт */
 }
+
 .contact-info li svg {
     margin-right: 15px;
     color: #005dab;
     font-size: 1.3rem;
+    flex-shrink: 0; /* Забороняємо іконці стискатися */
 }
 
 .map-container {
@@ -49,20 +56,104 @@
     overflow: hidden;
 }
 
+/* --- Новий дизайн для контактної форми --- */
+.contact-form {
+    background: #fff;
+    padding: 40px; /* Більші відступи всередині */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.contact-form h3 {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* Стиль для лейблів, тепер вони над полем */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #495057;
+    text-align: center;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px; /* Більші поля */
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8f9fa; /* Світлий фон поля */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #005dab;
+    box-shadow: 0 0 0 3px rgba(0, 93, 171, 0.15); /* Ефект підсвітки при фокусі */
+}
+
 .contact-form textarea {
     resize: vertical;
+    min-height: 120px;
 }
 
 .submit-contact-btn {
     width: 100%;
     background-color: #005dab;
     color: white;
-    padding: 15px;
+    padding: 16px; /* Висока кнопка */
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 1.1rem;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
+    margin-top: 10px; /* Менший відступ зверху */
+    transition: background-color 0.3s ease;
+}
+
+.submit-contact-btn:hover {
+    background-color: #004a8c;
+}
+
+/* --- Стилі для повідомлень --- */
+.form-status-messages {
+    margin-top: 20px;
+    min-height: 25px; 
+}
+
+.status-message {
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.status-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.status-message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.submit-contact-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
 }
 
 /* Адаптивність */

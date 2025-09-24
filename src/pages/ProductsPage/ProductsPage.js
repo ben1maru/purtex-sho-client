@@ -1,74 +1,97 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import ProductFilter from '../../components/ProductFilter/ProductFilter';
-// 1. ІМПОРТУЄМО ДАНІ ІЗ ЗОВНІШНЬОГО ФАЙЛУ
-import { mockProducts } from '../../data/products';
+import { fetchProducts } from '../../api/productApi';
+import { FaFilter } from 'react-icons/fa';
 import './ProductsPage.css';
 
-// 2. СТАРИЙ МАСИВ ЗВІДСИ ВИДАЛЕНО
-
-// Динамічно знаходимо максимальну ціну для слайдера
-const maxPrice = Math.max(...mockProducts.map(p => p.price));
-
 const ProductsPage = () => {
-    // Стан для відфільтрованих товарів, які ми будемо показувати
-    const [filteredProducts, setFilteredProducts] = useState(mockProducts);
-    
-    // Стан для опцій сортування
+    const [products, setProducts] = useState([]);
+    const [filterOptions, setFilterOptions] = useState({ sizes: [], covers: [] });
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
+
     const [sortOption, setSortOption] = useState('default');
-    
-    // Стан для всіх фільтрів в одному об'єкті
     const [filters, setFilters] = useState({
-        price: maxPrice,
-        materials: [],
-        hardness: [],
+        price: 0,
+        covers: [],
+        sizes: [],
     });
+    const [maxPrice, setMaxPrice] = useState(0);
 
-    // Функція для оновлення стану фільтрів
-    const handleFilterChange = (filterName, value) => {
-        setFilters(prevFilters => ({
-            ...prevFilters,
-            [filterName]: value,
-        }));
-    };
+    // Новий стан для видимості мобільних фільтрів
+    const [mobileFiltersVisible, setMobileFiltersVisible] = useState(false);
 
-    // useEffect спрацьовує кожного разу, коли змінюються фільтри або опція сортування
-    useEffect(() => {
-        let tempProducts = [...mockProducts];
+    const loadProducts = useCallback(async (currentFilters) => {
+        setIsLoading(true);
+        setError(null);
+        try {
+            const response = await fetchProducts(currentFilters);
+            const { products: fetchedProducts, filters: apiFilters } = response.data;
 
-        // 1. Фільтрація
-        tempProducts = tempProducts.filter(product => product.price <= filters.price);
-
-        if (filters.materials.length > 0) {
-            tempProducts = tempProducts.filter(product => filters.materials.includes(product.material));
+            sortProducts(fetchedProducts, sortOption);
+            
+            if (filterOptions.sizes.length === 0) {
+                setFilterOptions(apiFilters);
+                if (fetchedProducts.length > 0) {
+                    const maxProductPrice = Math.ceil(Math.max(...fetchedProducts.map(p => parseFloat(p.price))));
+                    setMaxPrice(maxProductPrice);
+                    setFilters(prev => ({ ...prev, price: maxProductPrice }));
+                }
+            }
+        } catch (err) {
+            setError('Nepodařilo se načíst produkty. Zkuste to prosím později.');
+        } finally {
+            setIsLoading(false);
         }
+    }, [sortOption, filterOptions.sizes.length]);
 
-        if (filters.hardness.length > 0) {
-            tempProducts = tempProducts.filter(product => filters.hardness.includes(product.hardness));
-        }
-
-        // 2. Сортування
-        switch (sortOption) {
+    const sortProducts = (productsToSort, option) => {
+        let sorted = [...productsToSort];
+        switch (option) {
             case 'price-asc':
-                tempProducts.sort((a, b) => a.price - b.price);
+                sorted.sort((a, b) => a.price - b.price);
                 break;
             case 'price-desc':
-                tempProducts.sort((a, b) => b.price - a.price);
+                sorted.sort((a, b) => b.price - a.price);
                 break;
             case 'name-asc':
-                tempProducts.sort((a, b) => a.name.localeCompare(b.name));
+                sorted.sort((a, b) => a.name.localeCompare(b.name));
                 break;
             default:
                 break;
         }
+        setProducts(sorted);
+    };
 
-        setFilteredProducts(tempProducts);
-    }, [filters, sortOption]);
+    useEffect(() => {
+        if (maxPrice > 0) {
+            loadProducts(filters);
+        }
+    }, [filters, loadProducts, maxPrice]);
+    
+    useEffect(() => {
+        sortProducts(products, sortOption);
+    }, [sortOption]);
 
+    useEffect(() => {
+        loadProducts({});
+    }, []);
+
+    const handleFilterChange = (filterName, value) => {
+        setFilters(prevFilters => ({ ...prevFilters, [filterName]: value }));
+    };
+    
+    if (isLoading && products.length === 0) {
+        return <div className="products-page-container"><p className="status-message">Načítání produktů...</p></div>;
+    }
+
+    if (error) {
+        return <div className="products-page-container"><p className="status-message error">{error}</p></div>;
+    }
+    
     return (
-        // Головний контейнер сторінки для відступу від хедера
         <div className="products-page-container">
-            {/* Внутрішній .container для центрування контенту */}
             <div className="container">
                 <div className="page-header">
                     <h1 className="page-title">Naše matrace</h1>
@@ -76,13 +99,24 @@ const ProductsPage = () => {
                 </div>
                 
                 <div className="products-page-layout">
-                    <ProductFilter 
-                        filters={filters} 
-                        onFilterChange={handleFilterChange}
-                        maxPrice={maxPrice}
-                    />
+                    <div className={`filters-wrapper ${mobileFiltersVisible ? 'visible' : ''}`}>
+                        <ProductFilter 
+                            filters={filters} 
+                            onFilterChange={handleFilterChange}
+                            maxPrice={maxPrice}
+                            options={filterOptions}
+                        />
+                    </div>
                     
                     <div className="products-grid-container">
+                        <button 
+                            className="mobile-filter-toggle" 
+                            onClick={() => setMobileFiltersVisible(!mobileFiltersVisible)}
+                        >
+                            <FaFilter />
+                            {mobileFiltersVisible ? 'Skrýt filtry' : 'Zobrazit filtry'}
+                        </button>
+
                         <div className="sort-bar">
                             <label htmlFor="sort">Řadit podle:</label>
                             <select id="sort" value={sortOption} onChange={(e) => setSortOption(e.target.value)}>
@@ -93,15 +127,17 @@ const ProductsPage = () => {
                             </select>
                         </div>
 
-                        {filteredProducts.length > 0 ? (
-                            <div className="products-grid">
-                                {filteredProducts.map(product => (
-                                    <ProductCard key={product.id} product={product} />
-                                ))}
-                            </div>
-                        ) : (
-                            <p className="no-products-message">Podle zadaných filtrů nebyly nalezeny žádné produkty.</p>
-                        )}
+                        {isLoading && products.length > 0 ? <p className="status-message">Filtrování...</p> : 
+                            products.length > 0 ? (
+                                <div className="products-grid">
+                                    {products.map(product => (
+                                        <ProductCard key={product.id} product={product} />
+                                    ))}
+                                </div>
+                            ) : (
+                                <p className="no-products-message">Podle zadaných filtrů nebyly nalezeny žádné produkty.</p>
+                            )
+                        }
                     </div>
                 </div>
             </div>

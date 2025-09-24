@@ -1,15 +1,11 @@
 import React from 'react';
 import './ProductFilter.css';
 
-const materialOptions = ['Paměťová pěna', 'HR pěna', 'PUR pěna', 'Latex'];
-const hardnessOptions = ['Měkká', 'Střední', 'Tvrdá'];
-
-const ProductFilter = ({ filters, onFilterChange, maxPrice }) => {
+const ProductFilter = ({ filters, onFilterChange, maxPrice, options }) => {
     
+    // Функція тепер працює з 'option.name', а не просто з 'value'
     const handleCheckboxChange = (filterName, value) => {
-        // Створюємо копію масиву фільтрів
         const currentValues = [...filters[filterName]];
-        // Якщо значення вже є, видаляємо його. Якщо немає - додаємо.
         if (currentValues.includes(value)) {
             onFilterChange(filterName, currentValues.filter(item => item !== value));
         } else {
@@ -22,49 +18,62 @@ const ProductFilter = ({ filters, onFilterChange, maxPrice }) => {
             <h4>Filtrovat produkty</h4>
 
             <div className="filter-group">
-                <h5>Cena do: <span>{filters.price} Kč</span></h5>
+                <h5>Cena do: <span>{filters.price.toLocaleString()} Kč</span></h5>
                 <input 
                     type="range" 
-                    min="3000" 
+                    min="0" 
                     max={maxPrice}
                     step="100"
                     value={filters.price}
                     onChange={(e) => onFilterChange('price', parseInt(e.target.value))}
                     className="price-slider"
+                    disabled={maxPrice === 0}
                 />
             </div>
 
-            <div className="filter-group">
-                <h5>Materiál</h5>
-                {materialOptions.map(option => (
-                    <div key={option} className="checkbox-item">
-                        <input 
-                            type="checkbox" 
-                            id={option} 
-                            value={option}
-                            checked={filters.materials.includes(option)}
-                            onChange={() => handleCheckboxChange('materials', option)}
-                        />
-                        <label htmlFor={option}>{option}</label>
+            {/* --- Блок Покриттів --- */}
+            {options.covers && options.covers.length > 0 && (
+                <div className="filter-group">
+                    <h5>Potah</h5>
+                    <div className="filter-options-list">
+                        {/* Тепер ми ітеруємо масив об'єктів */}
+                        {options.covers.map(option => (
+                            <div key={option.id} className="checkbox-item">
+                                <input 
+                                    type="checkbox" 
+                                    id={`cover-${option.id}`} 
+                                    value={option.name} // value - це ім'я
+                                    // Перевіряємо, чи є ім'я опції в масиві вибраних
+                                    checked={filters.covers.includes(option.name)}
+                                    onChange={() => handleCheckboxChange('covers', option.name)}
+                                />
+                                <label htmlFor={`cover-${option.id}`}>{option.name}</label>
+                            </div>
+                        ))}
                     </div>
-                ))}
-            </div>
+                </div>
+            )}
 
-            <div className="filter-group">
-                <h5>Tuhost</h5>
-                {hardnessOptions.map(option => (
-                    <div key={option} className="checkbox-item">
-                        <input 
-                            type="checkbox" 
-                            id={option} 
-                            value={option}
-                            checked={filters.hardness.includes(option)}
-                            onChange={() => handleCheckboxChange('hardness', option)}
-                        />
-                        <label htmlFor={option}>{option}</label>
+            {/* --- Блок Розмірів --- */}
+            {options.sizes && options.sizes.length > 0 && (
+                <div className="filter-group">
+                    <h5>Rozměr</h5>
+                    <div className="filter-options-list">
+                        {options.sizes.map(option => (
+                            <div key={option.id} className="checkbox-item">
+                                <input 
+                                    type="checkbox" 
+                                    id={`size-${option.id}`} 
+                                    value={option.name}
+                                    checked={filters.sizes.includes(option.name)}
+                                    onChange={() => handleCheckboxChange('sizes', option.name)}
+                                />
+                                <label htmlFor={`size-${option.id}`}>{option.name}</label>
+                            </div>
+                        ))}
                     </div>
-                ))}
-            </div>
+                </div>
+            )}
         </aside>
     );
 };

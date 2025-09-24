@@ -1,24 +1,28 @@
-import React, { useState, useContext } from 'react'; // Додали useContext
+import React, { useState, useContext } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { FaBars, FaTimes, FaShoppingCart } from 'react-icons/fa';
-import { CartContext } from '../../context/CartContext'; // Імпортуємо контекст
+import { CartContext } from '../../context/CartContext';
+
+// 1. Імпортуємо зображення логотипу
+import logoImage from '../../assets/logo.png'; 
+
 import './Header.css';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const { cartItems } = useContext(CartContext); // Отримуємо дані з контексту
+    const { cartItems } = useContext(CartContext);
 
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
     const closeMenu = () => setIsMenuOpen(false);
 
-    // Рахуємо загальну кількість товарів (а не унікальних позицій)
     const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
     return (
         <header className="site-header">
             <div className="container header-container">
+                {/* 2. Замінюємо текстовий логотип на зображення */}
                 <NavLink to="/" className="logo" onClick={closeMenu}>
-                    Purtex
+                    <img src={logoImage} alt="Purtex Logo" />
                 </NavLink>
 
                 <div className="nav-wrapper">

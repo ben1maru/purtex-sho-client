@@ -8,7 +8,6 @@ export const CartProvider = ({ children }) => {
             const savedCart = localStorage.getItem('cart');
             return savedCart ? JSON.parse(savedCart) : [];
         } catch (error) {
-            console.error("Failed to load cart from localStorage", error);
             return [];
         }
     };
@@ -16,44 +15,50 @@ export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState(loadCart);
 
     useEffect(() => {
-        try {
-            localStorage.setItem('cart', JSON.stringify(cartItems));
-        } catch (error) {
-            console.error("Failed to save cart to localStorage", error);
-        }
+        localStorage.setItem('cart', JSON.stringify(cartItems));
     }, [cartItems]);
 
-    // Оновлена функція, що приймає кількість
-    const addToCart = (product, quantityToAdd) => {
+    // Важливо: ця функція працює з іменами опцій, як і раніше
+    const addToCart = (product, quantityToAdd, selectedSize, selectedCover) => {
         setCartItems(prevItems => {
-            const existingItem = prevItems.find(item => item.id === product.id);
+            const cartItemId = `${product.id}-${selectedSize}-${selectedCover}`;
+            const existingItem = prevItems.find(item => item.cartId === cartItemId);
+
             if (existingItem) {
-                // Якщо товар вже є, збільшуємо його кількість
                 return prevItems.map(item =>
-                    item.id === product.id
+                    item.cartId === cartItemId
                         ? { ...item, quantity: item.quantity + quantityToAdd }
                         : item
                 );
             }
-            // Якщо товару немає, додаємо його
-            return [...prevItems, { ...product, quantity: quantityToAdd }];
+            
+            return [
+                ...prevItems,
+                {
+                    ...product,
+                    cartId: cartItemId,
+                    quantity: quantityToAdd,
+                    size: selectedSize,   // Зберігаємо рядок (ім'я)
+                    cover: selectedCover, // Зберігаємо рядок (ім'я)
+                }
+            ];
         });
     };
 
-    const updateQuantity = (productId, newQuantity) => {
+    const updateQuantity = (cartId, newQuantity) => {
         if (newQuantity <= 0) {
-            removeFromCart(productId);
+            removeFromCart(cartId);
         } else {
             setCartItems(prevItems =>
                 prevItems.map(item =>
-                    item.id === productId ? { ...item, quantity: newQuantity } : item
+                    item.cartId === cartId ? { ...item, quantity: newQuantity } : item
                 )
             );
         }
     };
-
-    const removeFromCart = (productId) => {
-        setCartItems(prevItems => prevItems.filter(item => item.id !== productId));
+    
+    const removeFromCart = (cartId) => {
+        setCartItems(prevItems => prevItems.filter(item => item.cartId !== cartId));
     };
 
     const clearCart = () => {

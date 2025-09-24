@@ -1,0 +1,48 @@
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 85px; /* Висота основного хедера */
+}
+.admin-sidebar {
+    width: 250px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+.sidebar-header {
+    margin-bottom: 30px;
+    border-bottom: 1px solid #34495e;
+    padding-bottom: 20px;
+}
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+.admin-nav a {
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+.admin-nav a:hover {
+    background-color: #34495e;
+    color: #fff;
+}
+.admin-nav a.active {
+    background-color: #005dab;
+    color: #fff;
+}
+.admin-content {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: #f8f9fa;
+}
+.logout-btn {
+    background: #e74c3c; color: white; border: none; padding: 10px 20px;
+    border-radius: 6px; cursor: pointer; margin-top: 20px;
+}

@@ -1,54 +1,165 @@
 .filters-sidebar {
     background-color: #fff;
-    padding: 25px;
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 8px;
     border: 1px solid #e9ecef;
-    height: fit-content; /* Щоб панель не розтягувалась на всю висоту */
+    height: fit-content;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
 .filters-sidebar h4 {
-    font-size: 1.4rem;
-    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: #2c3e50;
-    border-bottom: 2px solid #f0f0f0;
-    padding-bottom: 15px;
+    margin: 0 0 20px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+    text-align: center;
 }
 
 .filter-group {
-    margin-bottom: 25px;
+    margin-bottom: 30px;
+}
+.filter-group:last-child {
+    margin-bottom: 0;
 }
 
 .filter-group h5 {
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-weight: 600;
     margin-bottom: 15px;
     color: #34495e;
+    text-align: center;
 }
 
 .filter-group h5 span {
     font-weight: bold;
     color: #005dab;
+    display: block;
+    margin-top: 5px;
+    font-size: 1.2rem;
 }
 
+/* --- Кастомний вигляд для input[type=range] --- */
 .price-slider {
+    -webkit-appearance: none;
+    appearance: none;
     width: 100%;
+    height: 6px;
+    background: #dee2e6;
+    outline: none;
+    border-radius: 3px;
+    opacity: 0.9;
+    transition: opacity .2s;
 }
 
+.price-slider:hover {
+    opacity: 1;
+}
+
+.price-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #e74c3c;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.price-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #e74c3c;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* --- Кастомний вигляд для чекбоксів --- */
 .checkbox-item {
     display: flex;
     align-items: center;
-    margin-bottom: 10px;
-}
-
-.checkbox-item input[type="checkbox"] {
-    margin-right: 10px;
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
+    margin-bottom: 12px;
+    position: relative;
 }
 
 .checkbox-item label {
     font-size: 0.95rem;
-    color: #555;
+    color: #495057;
     cursor: pointer;
+    padding-left: 30px;
+    line-height: 1.4;
+}
+
+.checkbox-item input[type="checkbox"] {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.checkbox-item label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #adb5bd;
+    border-radius: 4px;
+    background-color: #fff;
+    transition: all 0.2s ease;
+}
+
+.checkbox-item:hover label::before {
+    border-color: #005dab;
+}
+
+.checkbox-item input[type="checkbox"]:checked + label::before {
+    background-color: #005dab;
+    border-color: #005dab;
+}
+
+.checkbox-item input[type="checkbox"]:checked + label::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* --- Мобільний скрол для фільтрів --- */
+
+/* Новий клас-обгортка для груп чекбоксів */
+.filter-options-list {
+    max-height: 250px; /* Максимальна висота блоку, після якої з'явиться скрол */
+    overflow-y: auto;  /* Додаємо вертикальний скрол, якщо контент не влазить */
+    padding-right: 10px; /* Відступ, щоб скролбар не наїжджав на текст */
+}
+
+/* --- Кастомний вигляд скролбара (опціонально, але красиво) --- */
+.filter-options-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filter-options-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.filter-options-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.filter-options-list::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
 }

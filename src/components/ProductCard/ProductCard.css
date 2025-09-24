@@ -1,20 +1,24 @@
+/* --- Новий дизайн для ProductCard --- */
+
 .product-card {
     background-color: #fff;
     border: 1px solid #e9ecef;
     border-radius: 12px;
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
     display: flex;
     flex-direction: column;
     position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Легка тінь за замовчуванням */
 }
 
 .product-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); /* Більш виразна тінь при наведенні */
 }
 
 .product-tag {
+    /* Стилі для тегів залишаються без змін */
     position: absolute;
     top: 15px;
     left: 15px;
@@ -25,50 +29,52 @@
     border-radius: 20px;
     z-index: 2;
 }
-
-/* Різні кольори для тегів */
 .product-tag.akce { background-color: #e74c3c; }
 .product-tag.novinka { background-color: #2ecc71; }
 
 .product-image-link {
     display: block;
-    background-color: #f8f9fa;
-    padding: 20px;
+    padding: 15px;
+    background-color: #fff; /* Білий фон для зображення */
+    position: relative;
 }
 
 .product-image-link img {
     width: 100%;
     height: auto;
-    /* Робимо зображення квадратним, щоб картки були однакові по висоті */
-    aspect-ratio: 1 / 1; 
-    object-fit: contain; /* Зберігаємо пропорції зображення */
-    transition: transform 0.3s ease;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Плавніша анімація */
 }
 
 .product-card:hover .product-image-link img {
-    transform: scale(1.05);
+    transform: scale(1.08); /* Трохи більший ефект збільшення */
 }
 
 .product-info {
     padding: 20px;
     text-align: center;
-    flex-grow: 1; /* Дозволяє блоку розтягуватись, щоб кнопка була внизу */
+    border-top: 1px solid #f1f3f5; /* Легка лінія-роздільник */
     display: flex;
     flex-direction: column;
+    flex-grow: 1; /* Важливо, щоб кнопка була завжди внизу */
 }
 
 .product-name {
     font-size: 1.1rem;
-    font-weight: 600;
-    color: #2c3e50;
-    margin-bottom: 10px;
-    flex-grow: 1; /* Назва товару займає вільне місце */
+    font-weight: 600; /* Трохи жирніший шрифт */
+    color: #343a40; /* Темніший колір тексту */
+    margin: 0 0 10px; /* Скидаємо margin-top */
+    flex-grow: 1; /* Займає вільний простір, щоб ціна і кнопка були внизу */
+    display: flex;
+    align-items: center; /* Центруємо по вертикалі, якщо назва коротка */
+    justify-content: center;
 }
 
 .product-price {
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #005dab;
+    font-size: 1.6rem; /* Збільшуємо шрифт ціни */
+    font-weight: 700;
+    color: #005dab; /* Основний синій колір бренду */
     margin-bottom: 20px;
 }
 
@@ -77,14 +83,20 @@
     background-color: #005dab;
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 14px 20px; /* Трохи більша кнопка */
     border-radius: 8px;
     cursor: pointer;
     font-size: 1rem;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    will-change: transform; /* Оптимізація для анімації */
 }
 
 .add-to-cart-btn:hover {
     background-color: #004a8c;
+    transform: scale(1.03); /* Легкий ефект "натискання" */
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.98);
 }
